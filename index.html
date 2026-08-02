@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reel Index — Movie Explorer</title>
+  <meta name="description" content="Browse, search and shortlist films. A vanilla JavaScript movie explorer with live search, genre filters, favourites and a dark/light theme." />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Google Fonts: Poppins (display/body) + IBM Plex Mono (ticket data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="assets/images/void-signal.svg" type="image/svg+xml" />
+</head>
+
+<body>
+  <a class="skip-link" href="#browse">Skip to the films</a>
+
+  <!-- ============ Loading screen ============ -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="leader">
+      <span class="leader__ring"></span>
+      <span class="leader__num" id="leaderNum">3</span>
+    </div>
+    <span class="mono loader__label">Threading the projector</span>
+  </div>
+
+  <!-- ============ Navigation ============ -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top">
+      <span class="brand__mark">R</span>
+      <span>
+        Reel Index
+        <small class="mono">Movie Explorer</small>
+      </span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#browse">Browse</a>
+      <a href="#browse" data-jump-favourites>Favourites</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+      <span class="theme-toggle__knob">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-14v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8-1.4 1.4m-10 10-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- ============ Hero + featured film ============ -->
+    <section class="hero" aria-label="Featured film">
+      <div class="hero__bg" id="heroBg"></div>
+
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <span class="eyebrow mono">Now showing</span>
+          <h1 class="hero__title" id="heroTitle">Loading the reel</h1>
+          <p class="hero__tag" id="heroTag"></p>
+
+          <!-- Signature element: a torn cinema ticket carrying the film's data -->
+          <div class="stub" id="heroStub">
+            <span class="stub__tear" aria-hidden="true"></span>
+            <span class="stub__notch stub__notch--top" aria-hidden="true"></span>
+            <span class="stub__notch stub__notch--bottom" aria-hidden="true"></span>
+
+            <div class="stub__body">
+              <div>
+                <span class="mono stub__k">Released</span>
+                <span class="stub__v" id="stubYear">—</span>
+              </div>
+              <div>
+                <span class="mono stub__k">Runtime</span>
+                <span class="stub__v" id="stubRuntime">—</span>
+              </div>
+              <div>
+                <span class="mono stub__k">Directed by</span>
+                <span class="stub__v" id="stubDirector">—</span>
+              </div>
+            </div>
+
+            <div class="stub__side">
+              <span class="stub__score" id="stubScore">—</span>
+              <span class="mono stub__k">IMDb</span>
+            </div>
+          </div>
+
+          <div class="hero__actions">
+            <button class="btn btn--primary" id="heroDetails" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              View details
+            </button>
+            <button class="btn btn--ghost" id="heroFav" type="button">Save to favourites</button>
+          </div>
+
+          <div class="hero__dots" id="heroDots" role="tablist" aria-label="Featured films"></div>
+        </div>
+
+        <figure class="hero__poster" id="heroPoster">
+          <img src="assets/images/the-long-orbit.svg" alt="" id="heroPosterImg" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Browse: search, filters, grid ============ -->
+    <section class="browse" id="browse">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow mono">The catalogue</span>
+            <h2>Find something to watch</h2>
+          </div>
+          <p class="count mono" id="resultCount">12 films</p>
+        </div>
+
+        <!-- Search + genre filters -->
+        <div class="controls reveal">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <label class="sr-only" for="searchInput">Search films by title, director or genre</label>
+            <input id="searchInput" type="search" placeholder="Search by title, director or genre…" autocomplete="off" />
+            <button class="search__clear" id="searchClear" type="button" aria-label="Clear search">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="genres" id="genreFilters" role="group" aria-label="Filter by genre"></div>
+
+          <button class="chip chip--fav" id="favFilter" type="button" aria-pressed="false">
+            ♥ Favourites <span id="favCount">0</span>
+          </button>
+        </div>
+
+        <!-- Movie grid -->
+        <div class="grid" id="movieGrid"></div>
+
+        <!-- Empty state -->
+        <div class="empty" id="emptyState">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3" />
+            <path d="M7 4v16M17 4v16M2 12h20" />
+          </svg>
+          <h3 id="emptyTitle">No films match that search</h3>
+          <p id="emptyText">Try a different title, or clear the filters to see the full catalogue.</p>
+          <button class="btn btn--ghost" id="resetFilters" type="button">Clear all filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer" id="about">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a class="brand" href="#top">
+            <span class="brand__mark">R</span>
+            <span>Reel Index<small class="mono">Movie Explorer</small></span>
+          </a>
+          <p>
+            A front-end study project built with plain HTML, CSS and JavaScript — no frameworks,
+            no build step. Every film listed here is fictional, and every poster was drawn in code.
+          </p>
+        </div>
+
+        <div>
+          <h4>Browse</h4>
+          <ul>
+            <li><a href="#browse">All films</a></li>
+            <li><a href="#browse" data-jump-favourites>Your favourites</a></li>
+            <li><a href="#top">Featured</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Built with</h4>
+          <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">HTML5</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">CSS3</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">JavaScript</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__base mono">
+        <span>© <span id="year">2026</span> Reel Index — a portfolio project</span>
+        <span>Built by Abdelaziz Ali Al-Souqi</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ Details modal ============ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal__veil" data-close-modal></div>
+
+    <div class="modal__panel" role="document">
+      <button class="modal__close" id="modalClose" type="button" aria-label="Close details">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <figure class="modal__poster">
+        <!-- Transparent placeholder until a film is chosen -->
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" id="modalPoster" />
+      </figure>
+
+      <div class="modal__content">
+        <span class="eyebrow mono" id="modalEyebrow">Film details</span>
+        <h2 class="modal__title" id="modalTitle">—</h2>
+
+        <div class="modal__tags" id="modalTags"></div>
+
+        <div class="modal__facts">
+          <div>
+            <span class="mono">Year</span>
+            <strong id="modalYear">—</strong>
+          </div>
+          <div>
+            <span class="mono">Runtime</span>
+            <strong id="modalRuntime">—</strong>
+          </div>
+          <div>
+            <span class="mono">Director</span>
+            <strong id="modalDirector">—</strong>
+          </div>
+          <div>
+            <span class="mono">IMDb</span>
+            <strong id="modalRating">—</strong>
+          </div>
+        </div>
+
+        <p class="modal__desc" id="modalDesc">—</p>
+
+        <div class="modal__actions">
+          <button class="btn btn--primary" id="modalFav" type="button">Save to favourites</button>
+          <button class="btn btn--ghost" data-close-modal type="button">Back to browsing</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

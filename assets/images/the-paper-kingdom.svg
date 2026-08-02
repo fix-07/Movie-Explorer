@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="THE PAPER KINGDOM poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#0d3b3e"/><stop offset="1" stop-color="#062023"/>
+    </linearGradient>
+    <linearGradient id="veil" x1="0" y1="0.45" x2="0" y2="1">
+      <stop offset="0" stop-color="#062023" stop-opacity="0"/><stop offset="1" stop-color="#062023" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3"/>
+      <feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <polygon points="-72,630 180,324 432,630" fill="#2dd4bf" opacity="0.95"/><polygon points="180,324 432,630 180,630" fill="#000" opacity=".16"/><polygon points="136,630 312,396 488,630" fill="#fcd34d" opacity="0.9"/><polygon points="312,396 488,630 312,630" fill="#000" opacity=".16"/><polygon points="331,630 444,468 557,630" fill="#0d3b3e" opacity="0.85"/><polygon points="444,468 557,630 444,630" fill="#000" opacity=".16"/><circle cx="444.0" cy="198" r="52" fill="#fcd34d" opacity=".9"/>
+  <rect width="600" height="900" fill="url(#veil)"/>
+  <rect width="600" height="900" filter="url(#grain)" opacity="0.05"/>
+  <rect x="18" y="18" width="564" height="864" fill="none" stroke="#f0fdfa" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="46" y="736" font-family="Poppins, Segoe UI, Helvetica, sans-serif" font-size="62" font-weight="800" letter-spacing="-1.5" fill="#f0fdfa">THE PAPER</text><text x="46" y="804" font-family="Poppins, Segoe UI, Helvetica, sans-serif" font-size="62" font-weight="800" letter-spacing="-1.5" fill="#f0fdfa">KINGDOM</text>
+  <text x="46" y="844" font-family="IBM Plex Mono, Consolas, monospace" font-size="15"
+        letter-spacing="3" fill="#f0fdfa" fill-opacity="0.72">FOLD A WORLD</text>
+</svg>

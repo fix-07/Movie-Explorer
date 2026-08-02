@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="THE LONG ORBIT poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#141b3d"/><stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+    <linearGradient id="veil" x1="0" y1="0.45" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070f" stop-opacity="0"/><stop offset="1" stop-color="#05070f" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3"/>
+      <feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <ellipse cx="300.0" cy="378" rx="70" ry="24" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.55" transform="rotate(-18 300.0 378)"/><ellipse cx="300.0" cy="378" rx="116" ry="39" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.50" transform="rotate(-18 300.0 378)"/><ellipse cx="300.0" cy="378" rx="162" ry="55" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.45" transform="rotate(-18 300.0 378)"/><ellipse cx="300.0" cy="378" rx="208" ry="71" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.40" transform="rotate(-18 300.0 378)"/><ellipse cx="300.0" cy="378" rx="254" ry="86" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.35" transform="rotate(-18 300.0 378)"/><ellipse cx="300.0" cy="378" rx="300" ry="102" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.30" transform="rotate(-18 300.0 378)"/><ellipse cx="300.0" cy="378" rx="346" ry="118" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.25" transform="rotate(-18 300.0 378)"/><ellipse cx="300.0" cy="378" rx="392" ry="133" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.20" transform="rotate(-18 300.0 378)"/><ellipse cx="300.0" cy="378" rx="438" ry="149" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity="0.15" transform="rotate(-18 300.0 378)"/><circle cx="300.0" cy="378" r="86" fill="#38bdf8" opacity=".9"/><circle cx="274.0" cy="356" r="86" fill="#141b3d" opacity=".92"/>
+  <rect width="600" height="900" fill="url(#veil)"/>
+  <rect width="600" height="900" filter="url(#grain)" opacity="0.05"/>
+  <rect x="18" y="18" width="564" height="864" fill="none" stroke="#e0f2fe" stroke-opacity="0.22" stroke-width="1"/>
+  <text x="46" y="736" font-family="Poppins, Segoe UI, Helvetica, sans-serif" font-size="62" font-weight="800" letter-spacing="-1.5" fill="#e0f2fe">THE LONG</text><text x="46" y="804" font-family="Poppins, Segoe UI, Helvetica, sans-serif" font-size="62" font-weight="800" letter-spacing="-1.5" fill="#e0f2fe">ORBIT</text>
+  <text x="46" y="844" font-family="IBM Plex Mono, Consolas, monospace" font-size="15"
+        letter-spacing="3" fill="#e0f2fe" fill-opacity="0.72">SILENCE TRAVELS FASTER</text>
+</svg>
